@@ -7,6 +7,8 @@
 - **攻击 + 正常双侧标注**，标签按端口归属与访问日志规则判定
 - **已完成脱敏**：无真实主机 IP，保留 /16 网段与主机哈希，可复现但不能反查
 
+**数据集地址**：https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset
+
 > 这个数据集源于一个失败：用 CICIDS2017 训练的模型（AUC 0.99）部署到这台蜜罐上，
 > AUC 掉到 **0.48**，恶意流量召回率 **0.00**。为了查清原因，才有了这份数据。
 
@@ -96,7 +98,7 @@ print(df.attack_type.value_counts().head())
   author = {Chen, Zuoyuan},
   year   = {2026},
   note   = {7 days, 77,424 flows, collected from a public honeypot},
-  url    = {https://gitcode.com/<your-name>/honeypot-traffic-dataset}
+  url    = {https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset}
 }
 ```
 
@@ -104,8 +106,10 @@ print(df.attack_type.value_counts().head())
 
 ## 许可
 
-数据部分 **CC BY-NC 4.0**（署名、非商业），代码部分 **MIT**。
-用于教学与学术研究请注明来源；商业用途请联系作者。
+**Apache License 2.0**（数据与代码同一许可）。
+可自由复制、修改、分发、商用，保留版权声明即可。
+
+学术使用请引用本仓库，便于他人追溯与验证。
 
 ---
 

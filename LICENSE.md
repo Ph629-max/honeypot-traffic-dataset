@@ -1,52 +1,47 @@
-# 许可说明
+# 许可
 
-本仓库包含两类内容，分别适用不同许可。
-
-## 一、数据（`data/`、`sample/`）
-
-**CC BY-NC 4.0** — 知识共享 署名-非商业性使用 4.0 国际
-
-你可以：
-
-- 自由复制、分发、修改本数据集
-- 用于学术研究、教学、个人学习
-- 基于本数据集发表论文（**请引用本仓库**）
-
-条件：
-
-- **署名**：注明数据来源为本仓库，并附链接
-- **非商业**：不得用于商业产品或服务
-- 商业用途请联系作者获取授权
-
-完整条款：https://creativecommons.org/licenses/by-nc/4.0/deed.zh
-
-## 二、代码（`scripts/`）
-
-**MIT License**
+本仓库（含数据与代码）采用 **Apache License 2.0**。
 
 ```
-Copyright (c) 2026 陈作源
+Copyright 2026 陈作源 (Chen Zuoyuan)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+    http://www.apache.org/licenses/LICENSE-2.0
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
 ```
 
-## 三、免责声明
+## 关于数据
+
+数据（`data/`、`sample/`）同样以 Apache 2.0 提供——你可以自由复制、修改、分发、商用，
+只要保留版权声明与许可声明。
+
+**但请注意两点，这是使用建议而非许可限制：**
+
+1. **学术使用请引用本仓库。** 数据集的价值在于可追溯，引用能让别人验证你的结论。
+2. **仅用于安全研究与防御目的。** 数据中的攻击流量来自第三方扫描器，
+   用它去攻击他人系统与本文的初衷相悖，也可能违法。
+
+## 引用格式
+
+```bibtex
+@misc{chen2026honeypotv2,
+  title  = {Honeypot Network Traffic Dataset v2},
+  author = {Chen, Zuoyuan},
+  year   = {2026},
+  note   = {7 days, 77,424 flows, collected from a public honeypot, IP-anonymized},
+  url    = {https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset}
+}
+```
+
+## 免责声明
 
 本数据集采集自作者自建的公网蜜罐，**仅用于安全研究**。
 
@@ -54,17 +49,3 @@ SOFTWARE.
 - 数据已完成脱敏，不含真实主机标识
 - 使用者应自行承担因使用本数据集产生的全部责任
 - 严禁将本数据集用于攻击他人系统
-
-## 四、引用格式
-
-```bibtex
-@misc{chen2026honeypotv2,
-  title  = {Honeypot Network Traffic Dataset v2 (Anonymized)},
-  author = {Chen, Zuoyuan},
-  year   = {2026},
-  note   = {7 days, 77,424 flows, collected from a public honeypot},
-  url    = {https://gitcode.com/<your-name>/honeypot-traffic-dataset}
-}
-```
-
-引用时请把 `<your-name>` 替换为实际仓库地址。
