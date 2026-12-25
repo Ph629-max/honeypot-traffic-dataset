@@ -8,6 +8,7 @@ authors:
     alias: Ph629-max
 year: 2026
 version: 2.1.0
+doi: "10.5281/zenodo.25640703"
 license: Apache-2.0
 url: "https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset"
 repository-code: "https://github.com/Ph629-max/honeypot-traffic-dataset"
@@ -25,6 +26,12 @@ keywords:
   - cross-domain generalization
   - dataset
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25640703"
+    description: "Zenodo DOI (this version, v2.1.0)"
+  - type: doi
+    value: "10.5281/zenodo.25640702"
+    description: "Zenodo concept DOI (all versions)"
   - type: url
     value: "https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset"
     description: "Primary dataset page (GitCode)"
