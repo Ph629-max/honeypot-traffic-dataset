@@ -3,11 +3,13 @@
 一个从**真实公网蜜罐**采集的网络流量数据集，用于入侵检测 / 异常流量检测的跨域泛化研究。
 
 - **7 天连续采集**，77,424 条流
-- **41 个流级特征**，其中 36 维可与 CICFlowMeter / CICIDS2017 直接对应
+- **42 个特征列**（39 个流统计特征 + 源/目的端口 + 协议），其中 36 维可与 CICFlowMeter / CICIDS2017 直接对应
 - **攻击 + 正常双侧标注**，标签按端口归属与访问日志规则判定
 - **已完成脱敏**：无真实主机 IP，保留 /16 网段与主机哈希，可复现但不能反查
 
-**数据集地址**：https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset
+**数据集地址（GitCode）**：https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset
+**GitHub 镜像**：https://github.com/Ph629-max/honeypot-traffic-dataset
+**English README**：[README_EN.md](README_EN.md)
 
 > 这个数据集源于一个失败：用 CICIDS2017 训练的模型（AUC 0.99）部署到这台蜜罐上，
 > AUC 掉到 **0.48**，恶意流量召回率 **0.00**。为了查清原因，才有了这份数据。
@@ -56,7 +58,10 @@ print(df.attack_type.value_counts().head())
 │   └── label_flows.py                流 → 标签（规则实现）
 ├── DATASHEET.md                      字段、标签规则、已知局限（重要）
 ├── MODEL_CARD.md                     若用它训练模型，建议这样描述
-└── LICENSE
+├── docs/
+│   └── README.md                     跨域实验协议与复现说明
+├── README.md / README_EN.md          中 / 英文说明
+└── LICENSE.md                        许可（Apache-2.0）
 ```
 
 ---

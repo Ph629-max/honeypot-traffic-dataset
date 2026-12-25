@@ -15,12 +15,13 @@
 
 ## 一、文件说明
 
-| 目录 | 内容 | 用途 |
+| 路径 | 内容 | 用途 |
 |---|---|---|
-| full/ | 按天切分的完整数据，去重后保留真实类别分布 | **评估**（测泛化能力） |
-| balanced/ | 同一天的数据，攻击类欠采样到 4:1 | **训练**（分类器不吃偏） |
+| data/flows-v2-anon.csv.gz | 7 天全量脱敏数据，77,424 行，保留真实类别分布（攻击 95.2% / 正常 4.8%） | **评估**（测泛化能力）；训练前须自行欠采样或加权 |
+| sample/flows-v2-sample-5000.csv.gz | 分层抽样 4,871 行 | 快速查看格式与试跑 |
 
-**请勿用 full/ 训练**：正常样本仅占 8%，直接训练会让模型退化为"全判攻击"。
+**请勿直接拿全量数据训练**：正常样本仅占 4.8%，不处理会让模型退化为“全判攻击”。
+训练时按 `label` 做欠采样（例如攻击:正常 = 4:1）或使用 `class_weight="balanced"`。
 
 ## 二、采集
 - 位置：阿里云香港 2C4G 公网蜜罐
@@ -46,8 +47,8 @@ DNS、NTP、云监控、服务器自身出向、WireGuard 隧道流量已剔除�
 
 ## 五、字段与 CICIDS2017 的对应关系（重要）
 
-本数据集共 40 维流特征，其中 **36 维可与 CICFlowMeter / CICIDS2017 直接对应**。
-若你的模型以 CICIDS2017 训练、需迁移到本数据集，按下表映射；未能对应的维度建议置零或删除。
+本数据集共 42 个特征列（39 个流统计特征 + 源/目的端口 + 协议），其中 **36 维可与 CICFlowMeter / CICIDS2017 直接对应**（映射含 `dst_port`）。
+若你的模型以 CICIDS2017 训练、需迁移到本数据集，按下表映射；未能对应的维度直接删除，不要填零。
 
 | 本数据集列名 | CICFlowMeter 列名 |
 |---|---|
@@ -69,14 +70,14 @@ DNS、NTP、云监控、服务器自身出向、WireGuard 隧道流量已剔除�
 | bwd_iat_mean / std | Bwd IAT Mean / Std |
 | fin/syn/rst/psh/ack/urg_flag_count | FIN/SYN/RST/PSH/ACK/URG Flag Count |
 
-**无法对应的 44 维**（Bulk、Subflow、Active/Idle、Init_Win_bytes、act_data_pkt_fwd 等）
+**CICFlowMeter 中其余特征**（Bulk、Subflow、Active/Idle、Init_Win_bytes、act_data_pkt_fwd 等）
 在本数据集中不存在，因为 Packetbeat 的流事件不提供这些统计。实践中建议直接删掉，
 用零填充反而会引入噪声（实测线性模型会因此下降约 0.16）。
 
 另有 3 个标签列：label（0/1）、attack_type（20+ 种）、traffic_source（live|probe|local）。
 
 ## 六、已知局限
-1. 类别不平衡：正常流量占 8% 左右（蜜罐特性，非采集缺陷）
+1. 类别不平衡：正常流量占 4.8% 左右（蜜罐特性，非采集缺陷）
 2. 正常样本部分来自自建探针，来源相对规整
 3. 标签由规则导出，非人工逐条标注，存在系统性偏差
 4. 攻击以扫描与暴力破解为主，缺少 APT 类长周期样本
