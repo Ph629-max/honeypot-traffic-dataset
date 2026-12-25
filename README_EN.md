@@ -1,5 +1,7 @@
 # Honeypot Network Traffic Dataset v2 (Public, Anonymized)
 
+[![DOI](https://zenodo.org/badge/1511618179.svg)](https://doi.org/10.5281/zenodo.25640703)
+
 A network flow dataset collected from a **real public-facing honeypot**, built for intrusion detection and cross-domain anomaly-detection research.
 
 - **7 consecutive days**, **77,424 flows**
@@ -8,6 +10,8 @@ A network flow dataset collected from a **real public-facing honeypot**, built f
 - **Anonymized**: no real host IPs; `/16` prefix + host hash preserved, so experiments are reproducible but hosts cannot be reversed
 
 **Dataset page (GitCode)**: https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset
+**GitHub mirror**: https://github.com/Ph629-max/honeypot-traffic-dataset
+**DOI (this version, v2.1.0)**: https://doi.org/10.5281/zenodo.25640703 | **All versions**: https://doi.org/10.5281/zenodo.25640702
 **Chinese README**: [README.md](README.md)
 
 > This dataset came out of a failure: a model trained on CICIDS2017 (test AUC 0.99) was deployed to this honeypot and dropped to **AUC 0.48**, with **0.00 recall** on malicious traffic. This dataset exists to find out why.
@@ -100,9 +104,12 @@ Item 6 matters most: train on v2 and deploy to a bidirectional capture environme
   author = {Chen, Zuoyuan},
   year   = {2026},
   note   = {7 days, 77,424 flows, collected from a public honeypot},
+  doi    = {10.5281/zenodo.25640703},
   url    = {https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset}
 }
 ```
+
+> Cite the version DOI above for this specific release, or the concept DOI `10.5281/zenodo.25640702` for the dataset across all versions.
 
 ---
 
