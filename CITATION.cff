@@ -7,7 +7,7 @@ authors:
     given-names: Zuoyuan
     alias: Ph629-max
 year: 2026
-version: 2.0.0
+version: 2.1.0
 license: Apache-2.0
 url: "https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset"
 repository-code: "https://github.com/Ph629-max/honeypot-traffic-dataset"
