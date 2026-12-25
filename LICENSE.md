@@ -37,9 +37,12 @@ limitations under the License.
   author = {Chen, Zuoyuan},
   year   = {2026},
   note   = {7 days, 77,424 flows, collected from a public honeypot, IP-anonymized},
+  doi    = {10.5281/zenodo.25640703},
   url    = {https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset}
 }
 ```
+
+概念 DOI（全部版本）：`10.5281/zenodo.25640702`
 
 ## 免责声明
 
