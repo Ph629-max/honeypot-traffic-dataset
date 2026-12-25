@@ -1,5 +1,7 @@
 # 蜜罐网络流量数据集 v2（公开脱敏版）
 
+[![DOI](https://zenodo.org/badge/1511618179.svg)](https://doi.org/10.5281/zenodo.25640703)
+
 一个从**真实公网蜜罐**采集的网络流量数据集，用于入侵检测 / 异常流量检测的跨域泛化研究。
 
 - **7 天连续采集**，77,424 条流
@@ -9,6 +11,7 @@
 
 **数据集地址（GitCode）**：https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset
 **GitHub 镜像**：https://github.com/Ph629-max/honeypot-traffic-dataset
+**DOI（本版本 v2.1.0）**：https://doi.org/10.5281/zenodo.25640703 ｜ **全部版本**：https://doi.org/10.5281/zenodo.25640702
 **English README**：[README_EN.md](README_EN.md)
 
 > 这个数据集源于一个失败：用 CICIDS2017 训练的模型（AUC 0.99）部署到这台蜜罐上，
@@ -103,9 +106,12 @@ print(df.attack_type.value_counts().head())
   author = {Chen, Zuoyuan},
   year   = {2026},
   note   = {7 days, 77,424 flows, collected from a public honeypot},
+  doi    = {10.5281/zenodo.25640703},
   url    = {https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset}
 }
 ```
+
+> 引用某个具体版本请用上面的版本 DOI；引用本数据集（不区分版本）请用概念 DOI `10.5281/zenodo.25640702`。
 
 ---
 
