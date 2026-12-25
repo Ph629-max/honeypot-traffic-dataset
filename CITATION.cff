@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this dataset in academic work, please cite it as below."
+type: dataset
+title: "Honeypot Network Traffic Dataset v2 (Anonymized)"
+authors:
+  - family-names: Chen
+    given-names: Zuoyuan
+    alias: Ph629-max
+year: 2026
+version: 2.0.0
+license: Apache-2.0
+url: "https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset"
+repository-code: "https://github.com/Ph629-max/honeypot-traffic-dataset"
+abstract: >-
+  7-day, 77,424-flow network traffic dataset collected from a public-facing
+  honeypot with 16 common-service ports. 42 feature columns (36 map directly
+  to CICFlowMeter / CICIDS2017), attack and benign traffic both labeled by
+  explicit rules (port ownership + access logs). Anonymized: /16 prefix and
+  SHA-256 host hash only.
+keywords:
+  - network security
+  - intrusion detection
+  - honeypot
+  - anomaly detection
+  - cross-domain generalization
+  - dataset
+identifiers:
+  - type: url
+    value: "https://ai.gitcode.com/2302_79683247/honeypot-traffic-dataset"
+    description: "Primary dataset page (GitCode)"
